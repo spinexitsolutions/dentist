@@ -215,7 +215,7 @@ export function ImageField({ value, onChange }: { value: string; onChange: (v: s
       </button>
       <div className="min-w-0 flex-1">
         <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="Paste an image URL (Unsplash, Figma export…)" className={inputBase} />
-        <p className="mt-1.5 text-xs text-black/40">Click the thumbnail or drop a file to upload (max 8 MB).</p>
+        <p className="mt-1.5 text-xs text-black/40">Click the thumbnail or drop a file to upload (max 4 MB).</p>
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
       </div>
     </div>
