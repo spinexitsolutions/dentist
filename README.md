@@ -53,17 +53,25 @@ Pages: `/`, `/services`, `/services/[slug]`, `/team`, `/gallery`, `/blog`, `/blo
 
 ## Data & deployment
 
-Data lives in a JSON file at `data/db.json`, created and seeded automatically on first run. Uploads go to `data/uploads/`. Both are git-ignored. Set `DATA_DIR` to store them somewhere else.
+- **Locally** data lives in `data/db.json` (seeded automatically on first run) and uploads in `data/uploads/`. Both are git-ignored; set `DATA_DIR` to move them.
+- **On Vercel** the filesystem is read-only, so when `BLOB_READ_WRITE_TOKEN` is present the same data and uploads are kept in a **private Vercel Blob store** instead. Connect a private Blob store to the project and the token is added for you. Uploaded images are served through `/uploads/<name>` (max 4 MB each).
 
-For production, set these environment variables:
+Environment variables for production:
 
 ```
 ADMIN_EMAIL=you@clinic.com
 ADMIN_PASSWORD=a-strong-password
 ADMIN_SECRET=a-long-random-string
+NEXT_PUBLIC_SHOW_DEMO_LOGIN=false   # hide the pre-filled demo login
 ```
 
-Deploy to any host with a persistent disk, such as a VPS, Railway, Render or Fly. On read-only/serverless hosts like Vercel the app still runs, but changes are only kept in memory. For those hosts, replace `src/lib/db.ts` with a database such as Postgres, Supabase or MongoDB. The rest of the app only talks to that file.
+`vercel.json` pins functions to the Mumbai region (`bom1`), next to the Blob store.
+
+### Custom domain / subdomain (e.g. Hostinger DNS)
+
+1. Vercel → project → Settings → Domains → add `smile.yourdomain.com`.
+2. In Hostinger → DNS zone of `yourdomain.com`, add a **CNAME** record: name `smile`, target `cname.vercel-dns.com` (use the exact value Vercel shows).
+3. Wait for Vercel to show "Valid configuration"; HTTPS is issued automatically.
 
 ## Structure
 

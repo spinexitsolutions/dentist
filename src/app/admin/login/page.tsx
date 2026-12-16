@@ -19,6 +19,9 @@ const FACES = [
   "1534528741775-53994a69daeb",
 ].map((id) => ({ img: u(id) }));
 
+/** Pre-fill and show demo credentials unless NEXT_PUBLIC_SHOW_DEMO_LOGIN is "false" (set on production). */
+const DEMO = process.env.NEXT_PUBLIC_SHOW_DEMO_LOGIN !== "false";
+
 export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -58,8 +61,8 @@ export default function Login() {
         </h1>
         <p className="mt-3 text-ink/55">Sign in to Studio OS — appointments, patients and your website in one calm place.</p>
         <div className="mt-7 space-y-3 text-left">
-          <input name="email" type="email" required defaultValue="admin@ivory.studio" placeholder="Email" className={`${inputBase} !rounded-2xl !py-3.5`} />
-          <input name="password" type="password" required defaultValue="ivory2026" placeholder="Password" className={`${inputBase} !rounded-2xl !py-3.5`} />
+          <input name="email" type="email" required defaultValue={DEMO ? "admin@ivory.studio" : undefined} placeholder="Email" className={`${inputBase} !rounded-2xl !py-3.5`} />
+          <input name="password" type="password" required defaultValue={DEMO ? "ivory2026" : undefined} placeholder="Password" className={`${inputBase} !rounded-2xl !py-3.5`} />
         </div>
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
         <button disabled={loading} className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink font-semibold text-white transition hover:bg-accent disabled:opacity-60">
@@ -71,9 +74,11 @@ export default function Login() {
             </>
           )}
         </button>
+        {DEMO && (
         <p className="mt-5 rounded-2xl bg-pop/30 p-3 text-xs leading-relaxed text-ink/60">
           Demo: <b>admin@ivory.studio</b> / <b>ivory2026</b> (pre-filled). Set <code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code> and <code>ADMIN_SECRET</code> in production.
         </p>
+        )}
       </motion.form>
     </div>
   );
